@@ -260,6 +260,11 @@ const listaFanarts = [
     imagem: "imagens/desenhos/Fanart5.jpg",
     artista: "Lu",
     personagem: "n sei"
+    },
+    {
+    imagem: "imagens/desenhos/Fanart6.jpg",
+    artista: "✮ . 𝙼𝚒𝚜𝚝𝚢 . ✮",
+    Personagem: "Ágatha e Pólux"
     }
 ];
 
