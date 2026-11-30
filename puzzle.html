@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Puzzle | Verade PT</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .puzzle-container {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        #tabuleiro {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            width: min(90vw, 630px);
+            aspect-ratio: 1;
+            margin: 25px auto;
+            border: 4px solid #6b3fa0;
+            border-radius: 10px;
+            overflow: hidden;
+            gap: 1px;
+            background: #6b3fa0;
+        }
+
+        .peca {
+            background-image: url("imagens/jogos/verade.webp");
+            background-size: 700% 700%;
+            aspect-ratio: 1;
+            cursor: grab;
+            min-width: 0;
+            min-height: 0;
+            border: none;
+            padding: 0;
+            touch-action: manipulation;
+        }
+
+        .peca.selecionada {
+            outline: 4px solid #ffcc33;
+            outline-offset: -4px;
+            filter: brightness(1.2);
+        }
+
+        .puzzle-botoes {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        #mensagem-vitoria {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #d9f5d2;
+            color: #245c2a;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 500px) {
+            .puzzle-container {
+                padding: 8px;
+            }
+
+            #tabuleiro {
+                width: 94vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🧩 Puzzle do Verade PT</h1>
+        <p>Consegues reconstruir a imagem?</p>
+    </header>
+
+    <main class="puzzle-container">
+
+        <p>Movimentos: <strong id="movimentos">0</strong></p>
+
+        <p>
+            Seleciona duas peças para trocar a posição
+            ou arrasta uma peça para cima de outra!
+        </p>
+
+        <div id="tabuleiro"></div>
+
+        <div class="puzzle-botoes">
+            <button onclick="baralhar()">🔄 Recomeçar</button>
+            <button onclick="location.href='jogos.html'">
+                Voltar aos jogos
+            </button>
+        </div>
+
+        <div id="mensagem-vitoria">
+            🎉 PARABÉNS! Completaste o puzzle do Verade PT!
+        </div>
+
+    </main>
+
+    <script>
+        const TAMANHO = 7;
+        const TOTAL = TAMANHO * TAMANHO;
+
+        const tabuleiro = document.getElementById("tabuleiro");
+        const contador = document.getElementById("movimentos");
+        const mensagem = document.getElementById("mensagem-vitoria");
+
+        let pecas = [];
+        let selecionada = null;
+        let movimentos = 0;
+        let arrastada = null;
+
+        function criarTabuleiro() {
+            tabuleiro.innerHTML = "";
+
+            pecas.forEach((numero, posicao) => {
+                const peca = document.createElement("button");
+
+                peca.className = "peca";
+                peca.type = "button";
+                peca.setAttribute(
+                    "aria-label",
+                    "Peça " + (numero + 1)
+                );
+
+                const linha = Math.floor(numero / TAMANHO);
+                const coluna = numero % TAMANHO;
+
+                peca.style.backgroundPosition =
+                    `${coluna * 100 / (TAMANHO - 1)}% ${linha * 100 / (TAMANHO - 1)}%`;
+
+                peca.draggable = true;
+
+                peca.addEventListener("click", () => selecionar(posicao));
+
+                peca.addEventListener("dragstart", () => {
+                    arrastada = posicao;
+                });
+
+                peca.addEventListener("dragover", (evento) => {
+                    evento.preventDefault();
+                });
+
+                peca.addEventListener("drop", (evento) => {
+                    evento.preventDefault();
+
+                    if (arrastada !== null) {
+                        trocar(arrastada, posicao);
+                    }
+
+                    arrastada = null;
+                });
+
+                tabuleiro.appendChild(peca);
+            });
+        }
+
+        function selecionar(posicao) {
+            if (selecionada === null) {
+                selecionada = posicao;
+                tabuleiro.children[posicao].classList.add("selecionada");
+                return;
+            }
+
+            if (selecionada === posicao) {
+                tabuleiro.children[posicao].classList.remove("selecionada");
+                selecionada = null;
+                return;
+            }
+
+            trocar(selecionada, posicao);
+        }
+
+        function trocar(a, b) {
+            if (a === b) return;
+
+            [pecas[a], pecas[b]] = [pecas[b], pecas[a]];
+
+            movimentos++;
+            contador.textContent = movimentos;
+
+            selecionada = null;
+
+            criarTabuleiro();
+            verificarVitoria();
+        }
+
+        function verificarVitoria() {
+            const completo = pecas.every(
+                (peca, indice) => peca === indice
+            );
+
+            if (completo) {
+                mensagem.style.display = "block";
+            }
+        }
+
+        function baralhar() {
+            pecas = Array.from(
+                { length: TOTAL },
+                (_, indice) => indice
+            );
+
+            // Baralhar as peças
+            for (let i = pecas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pecas[i], pecas[j]] = [pecas[j], pecas[i]];
+            }
+
+            // Garantir que o puzzle não começa resolvido
+            if (pecas.every((peca, indice) => peca === indice)) {
+                [pecas[0], pecas[1]] = [pecas[1], pecas[0]];
+            }
+
+            movimentos = 0;
+            contador.textContent = "0";
+            selecionada = null;
+            mensagem.style.display = "none";
+
+            criarTabuleiro();
+        }
+
+        baralhar();
+    </script>
+
+</body>
+</html>
