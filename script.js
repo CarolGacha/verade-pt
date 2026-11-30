@@ -265,12 +265,16 @@ const listaFanarts = [
     imagem: "imagens/desenhos/Fanart6.jpg",
     artista: "✮ . 𝙼𝚒𝚜𝚝𝚢 . ✮",
     Personagem: "Ágatha e Pólux"
-    }
-     {
+    },
+    {
     imagem: "imagens/desenhos/Fanart7.jpeg",
     artista: "Lourenço Costa👊",
     Personagem: "Pessy"
-    }
+    },
+    {
+    imagem: "imagens/desenhos/Fanart8.jpeg",
+    artista: "ɸ°⋆𝕸𝖆𝖝⋆°ɸ",
+    Personagem: "Pessy"
 ];
 
 let indiceFanart = 0;
