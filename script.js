@@ -275,6 +275,7 @@ const listaFanarts = [
     imagem: "imagens/desenhos/Fanart8.jpeg",
     artista: "ɸ°⋆𝕸𝖆𝖝⋆°ɸ",
     Personagem: "Pessy"
+    }
 ];
 
 let indiceFanart = 0;
