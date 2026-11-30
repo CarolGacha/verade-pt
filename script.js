@@ -255,7 +255,12 @@ const listaFanarts = [
     imagem: "imagens/desenhos/Fanart4.jpeg",
     artista: "꧁🍑☆★ᑭєѕѕу★☆🍑꧂",
     personagem: "Pessy e Paaliaq"
-}
+    },
+    {
+    imagem: "imagens/desenhos/Fanart5.jpg",
+    artista: "Lu",
+    personagem: "n sei"
+    }
 ];
 
 let indiceFanart = 0;
