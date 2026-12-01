@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz | Verade PT</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .quiz-container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .progresso {
+            width: 100%;
+            height: 12px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        #barra-progresso {
+            width: 0%;
+            height: 100%;
+            background: #75b957;
+            transition: width 0.4s;
+        }
+
+        #cartao-pergunta {
+            margin-top: 25px;
+        }
+
+        .resposta {
+            display: block;
+            width: 100%;
+            margin: 12px 0;
+            padding: 15px;
+            border: 2px solid #8b62b5;
+            border-radius: 12px;
+            background: white;
+            color: #333;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .resposta:hover:not(:disabled) {
+            transform: scale(1.02);
+        }
+
+        .resposta:disabled {
+            cursor: default;
+            opacity: 1;
+        }
+
+        .correta {
+            background: #b9efb2;
+            border-color: #3c9b42;
+        }
+
+        .incorreta {
+            background: #ffc1c1;
+            border-color: #d94343;
+        }
+
+        .sair-esquerda {
+            animation: sairEsquerda 0.5s forwards;
+        }
+
+        .entrar-direita {
+            animation: entrarDireita 0.5s forwards;
+        }
+
+        @keyframes sairEsquerda {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(-120%);
+                opacity: 0;
+            }
+        }
+
+        @keyframes entrarDireita {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        #resultado {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            background: #e8dafa;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sair-esquerda,
+            .entrar-direita {
+                animation-duration: 0.01ms;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🧠 Quiz de Mundo Torajo 🍏</h1>
+        <p>Testa os teus conhecimentos!</p>
+    </header>
+
+    <main class="quiz-container">
+
+        <p id="progresso-texto">Pergunta 1 de 30</p>
+
+        <div class="progresso">
+            <div id="barra-progresso"></div>
+        </div>
+
+        <p>Pontuação: <strong id="pontuacao">0</strong></p>
+
+        <section id="cartao-pergunta">
+            <h2 id="pergunta"></h2>
+            <div id="respostas"></div>
+            <p id="feedback" aria-live="polite"></p>
+        </section>
+
+        <section id="resultado">
+            <h2>🎉 Quiz terminado!</h2>
+            <p id="pontuacao-final"></p>
+            <button onclick="location.reload()">🔄 Jogar novamente</button>
+            <button onclick="location.href='jogos.html'">
+                Voltar aos jogos
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        const perguntas = [
+            {
+                dificuldade: "Fácil",
+                pergunta: "Qual é a espécie do Torajo?",
+                respostas: [
+                    "Maçã verde",
+                    "Morango",
+                    "Limão",
+                    "Laranja"
+                ],
+                correta: 1
+            },
+            {
+                dificuldade: "Fácil",
+                pergunta: "Qual é a relação entre Torajo e Morajo?",
+                respostas: [
+                    "Primos",
+                    "Irmãos gémeos",
+                    "Amigos",
+                    "Pai e filho"
+                ],
+                correta: 2
+            },
+            {
+                dificuldade: "Fácil",
+                pergunta: "Quem é a melhor amiga da Pessy?",
+                respostas: [
+                    "Linn",
+                    "Maffy",
+                    "Zulmi",
+                    "Margo"
+                ],
+                correta: 3
+            },
+            {
+                dificuldade: "Fácil",
+                pergunta: "Quem é o narrador?",
+                respostas: [
+                    "Abel",
+                    "Bruno",
+                    "Torajo",
+                    "Azedo"
+                ],
+                correta: 1
+            },
+            {
+                dificuldade: "Fácil",
+                pergunta: "Quem é o irmão mais novo do Linn?",
+                respostas: [
+                    "Torajo",
+                    "Azedo",
+                    "Morajo",
+                    "Jay"
+                ],
+                correta: 2
+            }
+        ];
+
+        let indiceAtual = 0;
+        let pontuacao = 0;
+        let bloqueado = false;
+
+        const cartao = document.getElementById("cartao-pergunta");
+        const elementoPergunta = document.getElementById("pergunta");
+        const elementoRespostas = document.getElementById("respostas");
+        const feedback = document.getElementById("feedback");
+
+        function mostrarPergunta(animar = false) {
+            const atual = perguntas[indiceAtual];
+
+            document.getElementById("progresso-texto").textContent =
+                `Pergunta ${indiceAtual + 1} de ${perguntas.length}`;
+
+            document.getElementById("barra-progresso").style.width =
+                `${(indiceAtual / perguntas.length) * 100}%`;
+
+            elementoPergunta.textContent = atual.pergunta;
+            elementoRespostas.innerHTML = "";
+            feedback.textContent = "";
+
+            atual.respostas.forEach((resposta, indice) => {
+                const botao = document.createElement("button");
+
+                botao.className = "resposta";
+                botao.textContent = resposta;
+                botao.onclick = () => verificarResposta(indice);
+
+                elementoRespostas.appendChild(botao);
+            });
+
+            bloqueado = false;
+
+            if (animar) {
+                cartao.classList.remove("sair-esquerda");
+                cartao.classList.add("entrar-direita");
+
+                setTimeout(() => {
+                    cartao.classList.remove("entrar-direita");
+                }, 500);
+            }
+        }
+
+        function verificarResposta(escolha) {
+            if (bloqueado) return;
+            bloqueado = true;
+
+            const atual = perguntas[indiceAtual];
+            const botoes = elementoRespostas.querySelectorAll("button");
+
+            botoes.forEach((botao, indice) => {
+                botao.disabled = true;
+
+                if (indice === atual.correta) {
+                    botao.classList.add("correta");
+                }
+
+                if (indice === escolha && escolha !== atual.correta) {
+                    botao.classList.add("incorreta");
+                }
+            });
+
+            if (escolha === atual.correta) {
+                pontuacao++;
+                feedback.textContent = "✅ Resposta correta!";
+            } else {
+                feedback.textContent = "❌ Resposta incorreta!";
+            }
+
+            document.getElementById("pontuacao").textContent = pontuacao;
+
+            setTimeout(() => {
+                cartao.classList.add("sair-esquerda");
+
+                setTimeout(() => {
+                    indiceAtual++;
+
+                    if (indiceAtual < perguntas.length) {
+                        mostrarPergunta(true);
+                    } else {
+                        terminarQuiz();
+                    }
+                }, 500);
+
+            }, 1200);
+        }
+
+        function terminarQuiz() {
+            cartao.style.display = "none";
+
+            document.getElementById("barra-progresso").style.width = "100%";
+
+            document.getElementById("resultado").style.display = "block";
+
+            document.getElementById("pontuacao-final").textContent =
+                `Acertaste ${pontuacao} de ${perguntas.length} perguntas!`;
+        }
+
+        mostrarPergunta();
+    </script>
+
+</body>
+</html>
