@@ -187,7 +187,7 @@ else if (evento === "outubro25") {
 else if (evento === "novembro7") {
     detalhes.innerHTML = `
         <h3>🤝 Encontrinho do Verade PT</h3>
-        <p>📅 7 de novembro de 2026 às 10:00 da manhã</p>
+        <p>📅  /p>
         <p>📍 Jardim de Santo António dos Cavaleiros, Lisboa, Portugal</p>
 
         <a href="https://www.tiktok.com/@veradept.ofc/photo/7702537813413137697?is_from_webapp=1&sender_device=pc&web_id=7708715787724621344"
@@ -229,6 +229,17 @@ else if (evento === "novembro15") {
 </a>
         `;
 }
+
+else if (evento === "novembro15") {
+    detalhes.innerHTML = `
+        <h3>🤝 Encontrinho</h3>
+        <p>📅 20 de dezembro de 2026 às 13:00 da tarde<
+        <a href="https://www.tiktok.com/@veradept.ofc/photo/7715556866004192545?is_from_webapp=1&sender_device=pc&web_id=7715591272400029223"
+   target="_blank"
+   rel="noopener noreferrer">
+    Mais informações ↗
+</a>
+        `;
 }
 
 /* CARROSSEL DE FANARTS - VERADE PT */
