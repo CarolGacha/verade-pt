@@ -230,7 +230,7 @@ else if (evento === "novembro15") {
         `;
 }
 
-else if (evento === "novembro15") {
+else if (evento === "dezembro20") {
     detalhes.innerHTML = `
         <h3>🤝 Encontrinho</h3>
         <p>📅 20 de dezembro de 2026 às 13:00 da tarde<
@@ -240,9 +240,10 @@ else if (evento === "novembro15") {
     Mais informações ↗
 </a>
         `;
+    }
 }
 
-/* CARROSSEL DE FANARTS - VERADE PT */
+// CARROSSEL DE FANARTS - VERADE PT
 
 
 
