@@ -116,7 +116,7 @@ if (
     botaoSeguinte &&
     blocosMeses.every(bloco => bloco !== null)
 ) {
-    let mesAtual = 2;
+    let mesAtual = 3;
 
     function mostrarMes() {
         blocosMeses.forEach((bloco, index) => {
