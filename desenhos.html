@@ -13,49 +13,52 @@
 
 <body>
 
-<section class="fanarts-section" id="fanarts">
+<main>
 
-    <h2>🎨 Fanarts de Mundo Torajo 🍏</h2>
+    <section class="fanarts-section" id="fanarts">
 
-    <p>
-        Um cantinho dedicado à criatividade dos membros
-        da comunidade Verade PT!
-    </p>
+        <h2>🎨 Fanarts de Mundo Torajo 🍏</h2>
 
-    <div class="fanarts-carrossel">
+        <p>
+            Um cantinho dedicado à criatividade dos membros
+            da comunidade Verade PT!
+        </p>
 
-        <div class="fanart-slide">
-            <img id="fanartImagem"
-                 src="imagens/desenhos/Fanart1.jpeg"
-                 alt="Fanart de Mundo Torajo">
+        <div class="fanarts-carrossel">
 
-            <h3 id="fanartArtista">
-                Bea ฅ⁠^⁠•⁠ﻌ⁠•⁠^⁠ฅ
-            </h3>
+            <div class="fanart-slide">
+                <img id="fanartImagem"
+                     src="imagens/desenhos/Fanart1.jpeg"
+                     alt="Fanart de Mundo Torajo">
 
-            <p id="fanartPersonagem">
-                Personagem: Azedo (versão mulher)
-            </p>
+                <h3 id="fanartArtista">Bea ฅ⁠^⁠•⁠ﻌ⁠•⁠^⁠ฅ</h3>
+
+                <p id="fanartPersonagem">
+                    Personagem: Azedo (versão mulher)
+                </p>
+            </div>
+
+            <div class="fanart-controles">
+
+                <button onclick="anteriorFanart()">❮</button>
+
+                <span id="fanartContador">1 / 8</span>
+
+                <button onclick="proximaFanart()">❯</button>
+
+            </div>
+
+            <button id="pausarFanarts" onclick="pausarFanarts()">
+                ⏸️ Pausar
+            </button>
+
         </div>
 
-        <div class="fanart-controles">
+    </section>
 
-            <button onclick="anteriorFanart()">❮</button>
+</main>
 
-            <span id="fanartContador">1 / 1</span>
-
-            <button onclick="proximaFanart()">❯</button>
-
-        </div>
-
-        <button id="pausarFanarts" onclick="pausarFanarts()">
-            ⏸️ Pausar
-        </button>
-
-    </div>
-
-
-        <footer>
+<footer>
     <h3>Vem explorar o Verade PT!</h3>
 
     <nav class="menu-final">
@@ -69,7 +72,8 @@
 
     <p>Verade PT 🍏🇵🇹</p>
 </footer>
-    </main>
+
+<script src="script.js"></script>
 
 </body>
 </html>
