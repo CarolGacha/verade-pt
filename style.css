@@ -597,3 +597,49 @@ footer {
         animation-duration: 0.01ms !important;
     }
 }
+
+
+/* BOTÕES DOS JOGOS */
+
+.jogo-card .botao-quiz,
+.jogo-card .botao-puzzle {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 18px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* QUIZ: VERDE MAÇÃ */
+
+.jogo-card .botao-quiz {
+    background: linear-gradient(135deg, #a8df8e, #69bd72);
+    color: #174b2b;
+    box-shadow: 0 4px 12px #69bd7240;
+}
+
+/* PUZZLE: LILÁS */
+
+.jogo-card .botao-puzzle {
+    background: linear-gradient(135deg, #d9b8f5, #ad85dc);
+    color: #452b68;
+    box-shadow: 0 4px 12px #ad85dc40;
+}
+
+/* EFEITO AO PASSAR O RATO */
+
+.jogo-card .botao-quiz:hover,
+.jogo-card .botao-puzzle:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.05);
+}
+
+.jogo-card .botao-quiz:hover {
+    box-shadow: 0 7px 17px #69bd7260;
+}
+
+.jogo-card .botao-puzzle:hover {
+    box-shadow: 0 7px 17px #ad85dc60;
+}
