@@ -1,5 +1,5 @@
 
-/* OPINIÕES DO VERade PT */
+/* OPINIÕES DO Verade PT */
 
 const opinions = [
     {
@@ -244,9 +244,8 @@ else if (evento === "dezembro20") {
     }
 }
 
+
 // CARROSSEL DE FANARTS - VERADE PT
-
-
 
 const listaFanarts = [
     {
@@ -260,75 +259,77 @@ const listaFanarts = [
         personagem: "Maffy e Morajo"
     },
     {
-    imagem: "imagens/desenhos/Fanart3.jpeg",
-    artista: "~bárbara . ⭐",
-    personagem: "Linn"
+        imagem: "imagens/desenhos/Fanart3.jpeg",
+        artista: "~bárbara . ⭐",
+        personagem: "Linn"
     },
     {
-    imagem: "imagens/desenhos/Fanart4.jpeg",
-    artista: "꧁🍑☆★ᑭєѕѕу★☆🍑꧂",
-    personagem: "Pessy e Paaliaq"
+        imagem: "imagens/desenhos/Fanart4.jpeg",
+        artista: "꧁🍑☆★ᑭєѕѕу★☆🍑꧂",
+        personagem: "Pessy e Paaliaq"
     },
     {
-    imagem: "imagens/desenhos/Fanart5.jpg",
-    artista: "Lu",
-    personagem: "Lucy"
+        imagem: "imagens/desenhos/Fanart5.jpg",
+        artista: "Lu",
+        personagem: "Lucy"
     },
     {
-    imagem: "imagens/desenhos/Fanart6.jpg",
-    artista: "✮ . 𝙼𝚒𝚜𝚝𝚢 . ✮",
-    personagem: "Ágatha e Pólux"
+        imagem: "imagens/desenhos/Fanart6.jpg",
+        artista: "✮ . 𝙼𝚒𝚜𝚝𝚢 . ✮",
+        personagem: "Ágatha e Pólux"
     },
     {
-    imagem: "imagens/desenhos/Fanart7.jpeg",
-    artista: "Lourenço Costa👊",
-    personagem: "Pessy"
+        imagem: "imagens/desenhos/Fanart7.jpeg",
+        artista: "Lourenço Costa👊",
+        personagem: "Pessy"
     },
     {
-    imagem: "imagens/desenhos/Fanart8.jpeg",
-    artista: "ɸ°⋆𝕸𝖆𝖝⋆°ɸ",
-    personagem: "Pessy"
+        imagem: "imagens/desenhos/Fanart8.jpeg",
+        artista: "ɸ°⋆𝕸𝖆𝖝⋆°ɸ",
+        personagem: "Pessy"
     }
 ];
 
 let indiceFanart = 0;
 let fanartsPausado = false;
+let intervaloFanarts = null;
 
 function mostrarFanart() {
+    const slide = document.querySelector(".fanart-slide");
+    const imagem = document.getElementById("fanartImagem");
+    const artista = document.getElementById("fanartArtista");
+    const personagem = document.getElementById("fanartPersonagem");
+    const contador = document.getElementById("fanartContador");
+
+    if (!slide || !imagem || !artista || !personagem || !contador) return;
 
     const fanart = listaFanarts[indiceFanart];
 
-    document.getElementById("fanartImagem").src = fanart.imagem;
-    document.getElementById("fanartArtista").textContent = fanart.artista;
-    document.getElementById("fanartPersonagem").textContent =
-        "Personagem: " + fanart.personagem;
+    slide.classList.add("animar");
 
-    document.getElementById("fanartContador").textContent =
-        (indiceFanart + 1) + " / " + listaFanarts.length;
+    setTimeout(() => {
+        imagem.src = fanart.imagem;
+        artista.textContent = fanart.artista;
+        personagem.textContent = "Personagem: " + fanart.personagem;
+        contador.textContent = (indiceFanart + 1) + " / " + listaFanarts.length;
+
+        slide.classList.remove("animar");
+    }, 400);
 }
 
 function proximaFanart() {
-    indiceFanart++;
-
-    if (indiceFanart >= listaFanarts.length) {
-        indiceFanart = 0;
-    }
-
+    indiceFanart = (indiceFanart + 1) % listaFanarts.length;
     mostrarFanart();
 }
 
 function anteriorFanart() {
-    indiceFanart--;
-
-    if (indiceFanart < 0) {
-        indiceFanart = listaFanarts.length - 1;
-    }
+    indiceFanart =
+        (indiceFanart - 1 + listaFanarts.length) % listaFanarts.length;
 
     mostrarFanart();
 }
 
 function pausarFanarts() {
-
     fanartsPausado = !fanartsPausado;
 
     const botao = document.getElementById("pausarFanarts");
@@ -342,19 +343,20 @@ function pausarFanarts() {
     }
 }
 
-let intervaloFanarts;
-
 function iniciarCarrossel() {
     clearInterval(intervaloFanarts);
 
-    intervaloFanarts = setInterval(function() {
-        proximaFanart();
+    intervaloFanarts = setInterval(() => {
+        if (!fanartsPausado) {
+            proximaFanart();
+        }
     }, 5000);
 }
 
 // Inicialização
 mostrarFanart();
 iniciarCarrossel();
+
 
 function mostrarFanart() {
     const slide = document.querySelector(".fanart-slide");
