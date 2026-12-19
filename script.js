@@ -269,6 +269,7 @@ const listaFanarts = [
         personagem: "Pessy e Paaliaq"
     },
     {
+        
         imagem: "imagens/desenhos/Fanart5.jpg",
         artista: "Lu",
         personagem: "Lucy"
@@ -287,6 +288,21 @@ const listaFanarts = [
         imagem: "imagens/desenhos/Fanart8.jpeg",
         artista: "ɸ°⋆𝕸𝖆𝖝⋆°ɸ",
         personagem: "Pessy"
+    },
+    {
+        imagem: "imagens/desenhos/Fanart9.jpg",
+        artista: "[Sarakuchi]",
+        personagem: "Morajo"
+    },
+    {
+        imagem: "imagens/desenhos/Fanart10.jpg",
+        artista: "ROSE (ela/dela) morajo",
+        personagem: "Margo"
+    },
+     {
+        imagem: "imagens/desenhos/Fanart11.jpg",
+        artista: "Sofia",
+        personagem: "Jay (versão mulher)"
     }
 ];
 
