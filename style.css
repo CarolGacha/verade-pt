@@ -643,3 +643,23 @@ footer {
 .jogo-card .botao-puzzle:hover {
     box-shadow: 0 7px 17px #ad85dc60;
 }
+
+
+/* VÍDEO DO VERADE PT */
+
+.video-verade {
+    width: 90%;
+    max-width: 750px;
+    margin: 35px auto;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(80, 130, 75, 0.18);
+    background: #e8f4df;
+}
+
+.video-verade video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 22px;
+}
